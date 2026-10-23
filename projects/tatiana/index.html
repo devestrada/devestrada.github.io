@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatiana | ¡Feliz Cumpleaños!</title>
+
+    <link rel="shortcut icon" href="src/Eres_tu.webp" type="image/x-icon">
+
+    <!-- Tipografía Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Fondo animado pastel -->
+    <div class="animated-bg" aria-hidden="true">
+        <div class="pastel-orb orb-1"></div>
+        <div class="pastel-orb orb-2"></div>
+        <div class="pastel-orb orb-3"></div>
+        <div class="pastel-orb orb-4"></div>
+    </div>
+
+    <div class="page-container">
+        <!-- Reproductor sticky superior -->
+        <header class="music-header" id="music-section">
+            <div class="music-card-wrapper">
+                <audio id="local-audio" src="src/Eres_tu_(128kbit_AAC).m4a" preload="metadata"></audio>
+
+                <!-- Tarjeta expandida -->
+                <div class="player-container">
+                    <!-- Disco de Vinilo -->
+                    <div class="vinyl-record-container">
+                        <div class="vinyl-disc" id="vinyl-disc">
+                            <div class="vinyl-grooves"></div>
+                            <div class="vinyl-sheen"></div>
+                            <div class="vinyl-label">
+                                <img src="src/Eres_tu.webp" alt="Carátula de Eres tú - Peint" class="album-cover"
+                                    id="album-cover" width="58" height="58">
+                                <div class="vinyl-center-hole"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="track-details">
+                        <div class="track-header-row">
+                            <div>
+                                <h3 class="track-title">Eres tú</h3>
+                                <p class="track-artist">Peint • GSG Music</p>
+                            </div>
+                            <span class="track-release-tag">2025</span>
+                        </div>
+
+                        <!-- Barra de progreso -->
+                        <div class="progress-section">
+                            <span class="time-label" id="current-time">0:00</span>
+                            <div class="progress-bar-container" id="progress-container" role="progressbar"
+                                aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100"
+                                aria-valuenow="0" tabindex="0">
+                                <div class="progress-bar-fill" id="progress-fill"></div>
+                            </div>
+                            <span class="time-label" id="duration-time">--:--</span>
+                        </div>
+
+                        <!-- Control de reproducción -->
+                        <div class="playback-controls">
+                            <button class="main-play-btn" id="play-pause-btn" type="button"
+                                aria-label="Reproducir canción" title="Reproducir / Pausar">
+                                <span id="play-pause-icon" aria-hidden="true">▶</span>
+                            </button>
+                            <a href="https://open.spotify.com/intl-es/track/2dMrr6HYgfrPRMOdHtEKKY?si=d4a15b9892f348bd"
+                                target="_blank" rel="noopener noreferrer" class="spotify-link-btn"
+                                aria-label="Escuchar en Spotify" title="Abrir en Spotify">
+                                <svg class="spotify-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.308c-.218.358-.68.472-1.038.254-2.846-1.74-6.428-2.133-10.648-1.168-.41.094-.817-.16-.91-.568-.094-.41.16-.816.568-.91 4.626-1.057 8.583-.615 11.772 1.354.358.218.472.68.256 1.038zm1.468-3.264c-.274.446-.86.588-1.306.314-3.257-2.002-8.223-2.583-12.076-1.413-.5.152-1.026-.134-1.178-.633-.152-.5.134-1.026.633-1.178 4.41-1.338 9.885-.694 13.613 1.604.447.274.588.86.314 1.306zm.126-3.41c-3.905-2.32-10.334-2.533-14.05-1.404-.6.182-1.23-.16-1.412-.76-.182-.6.16-1.23.76-1.412 4.275-1.298 11.373-1.045 15.864 1.62.538.32.714 1.018.395 1.556-.32.538-1.018.714-1.557.4z"/>
+                                </svg>
+                                <span>Escuchar en Spotify</span>
+                            </a>
+                        </div>
+
+                        <p class="track-credits">Producido por Jukebox Studio • Letra: Peint GSG</p>
+                    </div>
+                </div>
+
+                <!-- Barra compacta colapsada -->
+                <div class="music-controls-bar">
+                    <div class="now-playing-info">
+                        <img src="src/Eres_tu.webp" alt="Miniatura carátula" class="mini-cover" id="mini-cover"
+                            width="28" height="28">
+                        <div class="mini-text">
+                            <span class="music-title" id="music-title">Eres tú — Peint</span>
+                            <span class="mini-time" id="mini-time">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Ecualizador animado -->
+                    <div class="playing-equalizer" id="playing-equalizer" aria-label="Reproduciendo música"
+                        title="Reproduciendo">
+                        <span class="eq-bar bar-1"></span>
+                        <span class="eq-bar bar-2"></span>
+                        <span class="eq-bar bar-3"></span>
+                        <span class="eq-bar bar-4"></span>
+                        <span class="eq-bar bar-5"></span>
+                    </div>
+
+                    <div class="header-action-buttons">
+                        <a href="https://open.spotify.com/intl-es/track/2dMrr6HYgfrPRMOdHtEKKY?si=d4a15b9892f348bd"
+                            target="_blank" rel="noopener noreferrer" class="mini-spotify-btn"
+                            aria-label="Abrir en Spotify" title="Abrir en Spotify">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.308c-.218.358-.68.472-1.038.254-2.846-1.74-6.428-2.133-10.648-1.168-.41.094-.817-.16-.91-.568-.094-.41.16-.816.568-.91 4.626-1.057 8.583-.615 11.772 1.354.358.218.472.68.256 1.038zm1.468-3.264c-.274.446-.86.588-1.306.314-3.257-2.002-8.223-2.583-12.076-1.413-.5.152-1.026-.134-1.178-.633-.152-.5.134-1.026.633-1.178 4.41-1.338 9.885-.694 13.613 1.604.447.274.588.86.314 1.306zm.126-3.41c-3.905-2.32-10.334-2.533-14.05-1.404-.6.182-1.23-.16-1.412-.76-.182-.6.16-1.23.76-1.412 4.275-1.298 11.373-1.045 15.864 1.62.538.32.714 1.018.395 1.556-.32.538-1.018.714-1.557.4z"/>
+                            </svg>
+                        </a>
+                        <button class="mini-play-btn" id="mini-play-btn" type="button"
+                            aria-label="Reproducir canción" title="Reproducir / Pausar">
+                            <span id="mini-play-icon" aria-hidden="true">▶</span>
+                        </button>
+                        <button class="toggle-size-btn" id="toggle-size-btn" type="button"
+                            aria-label="Minimizar reproductor" title="Minimizar reproductor"
+                            aria-expanded="true" aria-controls="music-section">
+                            <span id="toggle-icon" aria-hidden="true">−</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tarjeta de Cumpleaños -->
+        <main class="content-section" id="text-section">
+            <article class="birthday-card" id="birthday-card">
+                <div class="card-ribbon-tag">
+                    <span>¡Feliz Cumpleaños!</span>
+                </div>
+
+                <header class="birthday-header">
+                    <span class="birthday-pill">Un Día Muy Especial</span>
+                    <h1 class="birthday-title">¡Feliz Cumpleaños, Tatiana!</h1>
+                    <p class="birthday-subtitle">Celebrando tu vida, tus sueños y la magia que traes al mundo ✨</p>
+                    <div class="divider-pastel"></div>
+                </header>
+
+                <section class="birthday-body">
+                    <p>Seré un poco breve y conciso, pero no puedo dejar pasar este día sin expresarte todo lo que
+                        siento.</p>
+
+                    <p>Hoy, en este día tan especial para ti, quiero felicitarte de todo corazón y desearte un muy feliz
+                        cumpleaños. Deseo que este nuevo año de vida esté lleno de bendiciones, alegrías inmensas, salud
+                        y proyectos cumplidos.</p>
+
+                    <p>A pesar de que hemos compartido un tiempo corto, ha sido más que suficiente para darme cuenta del
+                        bello y valioso ser que eres. Ya te lo he expresado anteriormente, pero la luz que transmites es
+                        algo que siempre vale la pena resaltar y recordar.</p>
+
+                    <p>Agradezco inmensamente a la vida y a Dios por haber cruzado nuestros caminos y permitirme
+                        conocerte. A veces las palabras se quedan cortas para dirigirme a una mujer tan virtuosa, con un
+                        corazón enorme, una inteligencia brillante y una fortaleza tan admirable que inspira a
+                        cualquiera.</p>
+
+                    <p>Dichoso y profundamente afortunado es aquel que pueda gozar de tu compañía, de tu carisma
+                        contagioso, de tu integridad intachable y de la nobleza de tu ser. Es verdaderamente un
+                        privilegio disfrutar de tu esencia única, de tu dulzura y de la maravillosa feminidad con la que
+                        iluminas cada espacio.</p>
+
+                    <p>En pocas palabras, simplemente eres una persona increíble que cautiva y encanta con todo lo que eres, vales totalmente la pena!</p>
+
+                    <div class="wishes-section">
+                        <div class="wishes-section-header">
+                            <h2 class="wishes-section-title">Mis mejores deseos para ti</h2>
+                            <div class="wishes-divider"></div>
+                        </div>
+
+                        <div class="birthday-wishes-grid">
+                            <div class="wish-item">
+                                <span class="wish-icon">🌸</span>
+                                <h3>Paz y Calma</h3>
+                                <p>Que cada día encuentres serenidad, armonía en tu camino y motivos para respirar hondo con
+                                    gratitud.</p>
+                            </div>
+                            <div class="wish-item">
+                                <span class="wish-icon">🌟</span>
+                                <h3>Sueños Cumplidos</h3>
+                                <p>Que cada anhelo que guardas en tu corazón encuentre las alas para hacerse realidad paso a
+                                    paso.</p>
+                            </div>
+                            <div class="wish-item">
+                                <span class="wish-icon">💖</span>
+                                <h3>Amor Infinito</h3>
+                                <p>Que siempre estés rodeada de personas que reconozcan tu dulzura y te abracen con
+                                    sinceridad.</p>
+                            </div>
+                            <div class="wish-item">
+                                <span class="wish-icon">🎶</span>
+                                <h3>Alegría y Ritmo</h3>
+                                <p>Que jamás falte una melodía que te inspire a sonreír incluso en los días más inesperados.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote>
+                        «Que la vida te regale tantos momentos de alegría como estrellas hay en el cielo, y que hoy sea
+                        el inicio de tu mejor año.»
+                        <cite>— Con todo el aprecio y cariño</cite>
+                    </blockquote>
+
+                    <!-- Caja interactiva -->
+                    <div class="interactive-birthday-box">
+                        <div class="birthday-box-header">
+                            <span class="box-icon">🎁</span>
+                            <h3>Un deseo para hoy</h3>
+                        </div>
+                        <p id="dynamic-quote">«Que este nuevo ciclo esté lleno de sonrisas sinceras, luz en tu mirada y
+                            momentos inolvidables.»</p>
+                        <div class="birthday-action-buttons">
+                            <button id="new-quote-btn" class="pastel-btn" type="button">✨ Abrir otro deseo</button>
+                            <button id="confetti-btn" class="pastel-btn-celebrate" type="button">🎊 ¡Lanzar Confeti!</button>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="birthday-footer">
+                    <p>Dedicado con amor a <strong>Tatiana</strong> en su cumpleaños • 2026</p>
+                    <p>Cristian Profe Excel</p>
+                </footer>
+            </article>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
